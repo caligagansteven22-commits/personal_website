@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="skills.css">
+    <title>CaligaganPortfolio</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span>Ven</span>
+            </div>     
+
+        <div class="links">
+            <div class="link"><a href="index.html">Home</a></div>
+            <div class="link"><a href="about.html">About</a></div>
+            <div class="link"><a href="skills.html">Skills</a></div>
+            <div class="link"><a href="services.html">Services</a></div>
+            <div class="link"><a href="blogs.html">School</a></div>
+            <div class="link contact-btn"><a href="contact.html">Contact Me</a></div>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="services.html">Services</a>
+            <a href="blogs.html">School</a>
+            <a href="contact.html">Contact Me</a>
+            <i class="fa-solid fa-bars hamburg" onclick="hamburg()"></i>
+            <i class="fa-solid fa-xmark cancel" onclick="cancel()"></i>
+        </div>
+    </div>
+    </nav>
+
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Mastering My Craft</h1>
+            <p class="subtitle">Showcasing my expertise in Python, HTML, and CSS</p>
+            <div class="skills-teaser">
+                <h3>Python 80% | HTML 90% | CSS 85%</h3>
+                <p>Ready to build amazing projects with these skills!</p>
+            </div>
+        </div>
+    </section>
+
+     <section id="skills" class="skills-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Core Skills</h2>
+                <p class="section-subtitle">These are my strongest technical skills with years of hands-on experience</p>
+            </div>
+
+            <div class="skills-grid">
+                 <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon">🐍</div>
+                        <div class="skill-info">
+                            <h3>Python</h3>
+                        </div>
+                    </div>
+                    <p class="skill-desc">Backend development, data science, automation scripts, web scraping, and machine learning applications.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Expertise Level</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percent="80"></div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon">🌐</div>
+                        <div class="skill-info">
+                            <h3>HTML5</h3>
+                        </div>
+                    </div>
+                    <p class="skill-desc">Semantic markup, accessibility, responsive layouts, SEO optimization, and modern web standards.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Expertise Level</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percent="90"></div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon">🎨</div>
+                        <div class="skill-info">
+                            <h3>CSS3</h3>
+                        </div>
+                    </div>
+                    <p class="skill-desc">Advanced animations, Flexbox/Grid, responsive design, custom properties, and modern styling techniques.</p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Expertise Level</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percent="85"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animate progress bars when skills section is visible
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        const percent = bar.getAttribute('data-percent');
+                        bar.style.width = percent + '%';
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe each skill card
+        document.querySelectorAll('.skill-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
